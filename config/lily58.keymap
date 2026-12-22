@@ -9,5 +9,6 @@
                           &none &none    LH               RH    &none &none                       \
     )
 
-#include "lily58.h"
+#define LILY58_STANDARD_LABELS
+#include <zmk-helpers/key-labels/lily58.h>
 #include "base.keymap"
