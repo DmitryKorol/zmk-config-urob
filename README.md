@@ -5,6 +5,10 @@ modifiers, a Game layer and macOS shortcuts. The [full diagram](draw/base.svg) a
 [overview](draw/overview.svg) show the 36-key Temper layout. The upstream notes below describe
 the original layout and toolchain.
 
+The [build matrix](build.yaml) includes both Temper halves and `settings_reset`.
+The Lily58 configuration stays in `config/` for reuse. To test the Nix environment on Linux and
+macOS, run [Test Local Build Environment](https://github.com/DmitryKorol/zmk-config-urob/actions/workflows/test-build-env.yml) manually.
+
 ## Temper with two nice!view displays
 
 Use a nice!nano v2 on each half. The left half is central. From the
