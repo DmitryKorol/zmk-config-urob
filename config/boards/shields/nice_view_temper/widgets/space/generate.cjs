@@ -80,9 +80,10 @@ function frame(side, index) {
     const height = left ? 112 : 136;
     const draw = left ? planet : galaxy;
     const phase = TAU * index / COUNT;
-    // Palette index 0 is white. Rotate clockwise for the portrait mount.
+    // Zephyr inverts LVGL pixels on this MONO01 panel. Index 0 is black in LVGL,
+    // so the controller displays it as white. Rotate for the portrait mount.
     const bytes = Buffer.alloc(8 + height * 68 / 8, 255);
-    bytes.fill(0, 4, 7);
+    bytes.fill(0, 0, 3);
     function light(x, y) {
         const bit = x * height + height - 1 - (y - 24);
         bytes[8 + (bit >> 3)] &= ~(128 >> (bit & 7));

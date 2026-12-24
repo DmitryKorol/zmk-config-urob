@@ -22,7 +22,11 @@ active and once every 5 seconds while idle. The animation stops during sleep.
 The central display hides the planet and pauses it on the Sys layer to show
 the Bluetooth profiles.
 
-Each .i1 file contains 24 clockwise-rotated LVGL frames with a white-on-black
-palette. The firmware reads precomputed frames from flash. To update the art,
+Each .i1 file contains 24 clockwise-rotated LVGL frames with a black-on-white
+LVGL palette. The pinned Zephyr MONO01 converter reverses the bits on the way
+to the LS0xx display, so the physical screens show white on black. Leave
+CONFIG_NICE_VIEW_WIDGET_INVERTED disabled to match the icons to the artwork.
+
+The firmware reads precomputed frames from flash. To update the art,
 run `node widgets/space/generate.cjs` from this directory and commit both
 frame strips. Normal firmware builds use Zephyr's file2hex and do not need Node.
